@@ -5,6 +5,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // kill", then a holiday exposed the truth — and the joke lands on the last
 // beat, because the window, at least, is lovely. 31 words, 173 chars,
 // limit 199.
+// Intent: the plant's one-star logic — it bought the "impossible to kill"
+// promise, so the complaint is the caretaker's fault, not the plant's.
 const ENTRY =
   "Two stars. He bought me because the tag said 'impossible to kill.' Four months and one holiday later, I am living proof the tag was optimistic. The window is lovely, though.";
 
@@ -14,6 +16,7 @@ if (
   ENTRY.trim().length === 0 ||
   entryLen > CHAR_LIMIT ||
   ENTRY.includes("\n") ||
+  ENTRY.includes("\t") ||
   ENTRY !== ENTRY.trim()
 ) {
   console.error(
